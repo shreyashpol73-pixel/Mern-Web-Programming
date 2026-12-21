@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Register | Sunbeam Institute</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="site-header"><nav class="container nav" aria-label="Main navigation">
+  <a class="brand" href="index.html"><span class="brand-mark">S</span><span class="brand-name">SUNBEAM INSTITUTE<small>OF INFORMATION TECHNOLOGY</small></span></a>
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <div class="nav-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="courses.html">Courses</a><a href="admission.html">Admission</a><a href="contact.html">Contact</a></div>
+  <div class="nav-actions"><a class="btn btn-outline btn-sm" href="login.html">Log in</a></div>
+</nav></header>
+<main class="auth-page"><div class="auth-shell">
+  <aside class="auth-aside"><a class="brand" href="index.html"><span class="brand-mark">S</span><span class="brand-name">SUNBEAM INSTITUTE<small>OF INFORMATION TECHNOLOGY</small></span></a><div class="auth-intro"><span class="eyebrow">Start something new</span><h2>Make space for your next skill.</h2><p>Create a demo student profile and explore Sunbeam programs.</p></div></aside>
+  <section class="auth-main"><span class="eyebrow">Student portal</span><h2>Create your account</h2><p>Fill in your details to get started.</p>
+    <form data-demo-form data-success="Demo validation passed. No account was created because this site has no backend.">
+      <div class="form-grid">
+        <div class="field"><label for="first">First name</label><input id="first" autocomplete="given-name" required></div>
+        <div class="field"><label for="last">Last name</label><input id="last" autocomplete="family-name" required></div>
+        <div class="field full"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required></div>
+        <div class="field full"><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" pattern="[+0-9() -]{8,18}" required></div>
+        <div class="field"><label for="password">Password</label><div class="password-wrap"><input id="password" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="toggle-password">Show</button></div></div>
+        <div class="field"><label for="confirm">Confirm password</label><input id="confirm" type="password" autocomplete="new-password" minlength="8" required></div>
+        <div class="field full"><label class="checkbox"><input type="checkbox" required><span>I agree to the terms and privacy notice. *</span></label></div>
+        <div class="field full"><button class="btn full-btn" type="submit">Create account →</button><div class="form-message" role="status" aria-live="polite"></div></div>
+      </div>
+    </form>
+    <div class="auth-switch">Already registered? <a href="login.html">Log in</a></div>
+    <div class="notice">Demo registration only. No personal data is sent or stored.</div>
+  </section>
+</div></main>
+<footer class="footer"><div class="container footer-bottom">© <span data-year></span> Sunbeam Institute · <a href="index.html">Home</a></div></footer>
+<script src="site.js"></script>
+<script>
+const form=document.querySelector('form');
+const password=document.querySelector('#password');
+const confirmPassword=document.querySelector('#confirm');
+if(form){
+  const clearMismatch=()=>confirmPassword.setCustomValidity('');
+  password.addEventListener('input',clearMismatch);
+  confirmPassword.addEventListener('input',clearMismatch);
+  form.addEventListener('submit',event=>{
+    if(password.value!==confirmPassword.value){
+      event.preventDefault();
+      confirmPassword.setCustomValidity('Passwords do not match.');
+      confirmPassword.reportValidity();
+    }
+  });
+}
+</script>
+</body>
+</html>
